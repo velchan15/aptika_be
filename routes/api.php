@@ -1481,6 +1481,19 @@ Route::middleware(['auth:sanctum', 'active'])->group(function () {
             Route::get('log-perubahan/lookup', [\App\Http\Controllers\Smki\SmkiLogPerubahanController::class, 'lookup']);
             Route::apiResource('log-perubahan', \App\Http\Controllers\Smki\SmkiLogPerubahanController::class);
 
+            // Formulir Daftar Role / User Access Matrix (FR-033)
+            Route::get('daftar-role/{daftar_role}/export-docx', [\App\Http\Controllers\Smki\SmkiDaftarRoleController::class, 'exportDocx'])
+                ->name('smki.daftar-role.export-docx');
+            Route::get('daftar-role/lookup', [\App\Http\Controllers\Smki\SmkiDaftarRoleController::class, 'lookup']);
+            Route::apiResource('daftar-role', \App\Http\Controllers\Smki\SmkiDaftarRoleController::class)
+                ->names([
+                    'index' => 'smki.daftar-role.index',
+                    'store' => 'smki.daftar-role.store',
+                    'show' => 'smki.daftar-role.show',
+                    'update' => 'smki.daftar-role.update',
+                    'destroy' => 'smki.daftar-role.destroy',
+                ]);
+
             // Formulir Tindakan Perbaikan dan Pencegahan (FR-009)
             Route::get('tindakan-perbaikan/lookup', [\App\Http\Controllers\Smki\SmkiTindakanPerbaikanController::class, 'lookup']);
             Route::post('tindakan-perbaikan/{tindakanPerbaikan}/submit', [\App\Http\Controllers\Smki\SmkiTindakanPerbaikanController::class, 'submit']);
@@ -1733,6 +1746,48 @@ Route::middleware(['auth:sanctum', 'active'])->group(function () {
                     'show'    => 'smki.formulir-hardening.show',
                     'update'  => 'smki.formulir-hardening.update',
                     'destroy' => 'smki.formulir-hardening.destroy',
+                ]);
+
+            // Checklist Penilaian Kerentanan Aplikasi Web
+            Route::get('kerentanan-web/lookup', [\App\Http\Controllers\Smki\SmkiKerentananWebController::class, 'lookup'])
+                ->name('smki.kerentanan-web.lookup');
+            Route::get('kerentanan-web/{id}/export-docx', [\App\Http\Controllers\Smki\SmkiKerentananWebController::class, 'exportDocx'])
+                ->name('smki.kerentanan-web.export-docx');
+            Route::apiResource('kerentanan-web', \App\Http\Controllers\Smki\SmkiKerentananWebController::class)
+                ->names([
+                    'index'   => 'smki.kerentanan-web.index',
+                    'store'   => 'smki.kerentanan-web.store',
+                    'show'    => 'smki.kerentanan-web.show',
+                    'update'  => 'smki.kerentanan-web.update',
+                    'destroy' => 'smki.kerentanan-web.destroy',
+                ]);
+
+            // Daftar Kriptografi SMKI
+            Route::get('daftar-kriptografi/lookup', [\App\Http\Controllers\Smki\SmkiDaftarKriptografiController::class, 'lookup'])
+                ->name('smki.daftar-kriptografi.lookup');
+            Route::get('daftar-kriptografi/{id}/export-excel', [\App\Http\Controllers\Smki\SmkiDaftarKriptografiController::class, 'exportExcel'])
+                ->name('smki.daftar-kriptografi.export-excel');
+            Route::apiResource('daftar-kriptografi', \App\Http\Controllers\Smki\SmkiDaftarKriptografiController::class)
+                ->names([
+                    'index'   => 'smki.daftar-kriptografi.index',
+                    'store'   => 'smki.daftar-kriptografi.store',
+                    'show'    => 'smki.daftar-kriptografi.show',
+                    'update'  => 'smki.daftar-kriptografi.update',
+                    'destroy' => 'smki.daftar-kriptografi.destroy',
+                ]);
+
+            // FR-042 Rekomendasi Minimum Keamanan Aplikasi
+            Route::get('rekomendasi-keamanan/lookup', [\App\Http\Controllers\Smki\SmkiFr042RekomendasiController::class, 'lookup'])
+                ->name('smki.rekomendasi-keamanan.lookup');
+            Route::get('rekomendasi-keamanan/{id}/export-docx', [\App\Http\Controllers\Smki\SmkiFr042RekomendasiController::class, 'exportDocx'])
+                ->name('smki.rekomendasi-keamanan.export-docx');
+            Route::apiResource('rekomendasi-keamanan', \App\Http\Controllers\Smki\SmkiFr042RekomendasiController::class)
+                ->names([
+                    'index'   => 'smki.rekomendasi-keamanan.index',
+                    'store'   => 'smki.rekomendasi-keamanan.store',
+                    'show'    => 'smki.rekomendasi-keamanan.show',
+                    'update'  => 'smki.rekomendasi-keamanan.update',
+                    'destroy' => 'smki.rekomendasi-keamanan.destroy',
                 ]);
 
                 // Formulir Aset Informasi (FR-028)
